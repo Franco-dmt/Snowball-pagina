@@ -1,0 +1,34 @@
+Snowball Partners: sitio web (3 versiones)
+
+Descomprimir LAS TRES partes en la misma carpeta: todas crean "snowball/" y se combinan en:
+  snowball/v1/      Versión 1 (estilo MVR Digital) -> abrir /v1/
+  snowball/v2/      Versión 2 (estilo Flighted)    -> abrir /v2/
+  snowball/assets/  Imágenes, videos, fuentes y logos (v1 y v2 cargan ../assets)
+Parte 1 = v1 + sus assets. Parte 2 = v2 + sus assets. Parte 3 = assets compartidos (logos de clientes, loops de Studio).
+
+Es HTML/CSS/JS estático: no necesita build ni base de datos. Funciona en cualquier hosting estático
+(nginx, Netlify, Vercel, S3, el VPS), subiendo la carpeta "snowball" completa.
+
+Preview actual:
+  https://admiraproject.github.io/previews/snowball/v1/
+  https://admiraproject.github.io/previews/snowball/v2/
+
+Antes de publicar en dominio público:
+  - Ambas páginas traen <meta name="robots" content="noindex"> (quitarlo cuando sea la web final).
+  - v2: las 9 fotos de testimonios son provisionales hechas con IA (data-placeholder="ai",
+    assets/v2/avatars-placeholder/). Reemplazar por fotos reales.
+  - v2: el badge a color de Mercado Libre Platinum es una recoloración nuestra; pedir el oficial.
+  - "Agenda una llamada" abre un formulario de 2 pasos que termina en el Calendly real de Snowball;
+    el formulario no envía datos a ningún lado.
+
+---------------------------------------------------------------------------
+v4 (landing de pauta, dic 2026) -> abrir /v4/  (la raíz /index.html redirige aquí)
+  - Look del sitio actual snowballpartners.co (oscuro, cian #00E1FF, Inter) con el flujo de
+    conversión de landing de pauta: todos los CTA abren un solo modal de 3 campos
+    (Nombre, Email de empresa, Teléfono) que lleva a HubSpot Meetings ya prellenado.
+  - Usa la misma carpeta /assets que v1 y v2 (no agrega archivos nuevos a assets).
+  - Configuración en v4/js/landing.js (objeto CONFIG): calendario HubSpot o Calendly,
+    bloqueo de correos gratuitos, envío opcional a HubSpot Forms API.
+  - Medición: dataLayer sb_modal_open, sb_lead (+ fbq Lead) y sb_schedule (+ fbq Schedule).
+    En GTM crear triggers de Custom Event sb_lead y sb_schedule.
+  - También trae <meta name="robots" content="noindex">: quitarlo al publicar en dominio final.
